@@ -1637,6 +1637,7 @@ function showToast(message) {
 
 /* MENU */
 
+
 function renderMenu() {
   const grid = document.getElementById("menuGrid");
   const search = document.getElementById("searchInput").value.toLowerCase();
@@ -1660,13 +1661,17 @@ function renderMenu() {
   grid.innerHTML = filtered.map(item => `
     <article class="food-card">
       <div class="food-image">
-        <img src="image/${encodeURIComponent(item.image)}"
+        <img
+          src="./${encodeURIComponent(item.image)}"
           alt="${escapeHTML(item.name)}"
-          onerror="this.style.display='none';">
+          onerror="this.style.display='none';"
+        >
       </div>
+
       <div class="food-info">
         <span class="food-category">${escapeHTML(item.category)}</span>
         <h3>${escapeHTML(item.name)}</h3>
+
         <div class="food-bottom">
           <span class="food-price">${money(item.price)}</span>
           <button class="add-btn" onclick="addToCart(${item.id})">+ Add</button>
@@ -1676,6 +1681,8 @@ function renderMenu() {
   `).join("");
 }
 
+  }
+  
 document.getElementById("searchInput").addEventListener("input", renderMenu);
 
 document.querySelectorAll(".category-btn").forEach(button => {
